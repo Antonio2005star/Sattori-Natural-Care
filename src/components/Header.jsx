@@ -11,22 +11,12 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-stone-200 bg-[#f6f5f4]/95 backdrop-blur">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex h-16 items-center justify-between md:h-20">
-          {/* Logo */}
-          <Link
-            to="/"
-            className="flex shrink-0 items-center transition-opacity hover:opacity-90"
+        <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center md:h-20">
+          {/* Desktop Nav (left) */}
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-5 md:flex md:justify-self-start lg:gap-8"
           >
-            <img
-              src={logo}
-              alt="Sattori Natural Care"
-              className="h-24 w-auto max-w-none object-contain md:h-30"
-              decoding="async"
-            />
-          </Link>
-
-          {/* Desktop Nav */}
-          <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
             <NavLink to="/" className={navLinkClass} end>
               Home
             </NavLink>
@@ -41,16 +31,21 @@ export default function Header() {
             </NavLink>
           </nav>
 
-          {/* Mobile quick action + cart (cart stays last so its popover aligns right) */}
-          <div className="flex items-center gap-2.5 md:gap-3">
-            <div className="md:hidden">
-              <Link
-                to="/shop"
-                className="rounded-full border border-green-700 px-3 py-1.5 text-sm font-medium text-green-700 transition-colors hover:bg-green-50"
-              >
-                Shop
-              </Link>
-            </div>
+          {/* Logo (centered on all screens) */}
+          <Link
+            to="/"
+            className="col-start-2 flex shrink-0 items-center justify-self-center transition-opacity hover:opacity-90"
+          >
+            <img
+              src={logo}
+              alt="Sattori Natural Care"
+              className="h-24 w-auto max-w-none object-contain md:h-30"
+              decoding="async"
+            />
+          </Link>
+
+          {/* Cart (right — stays last so its popover aligns right) */}
+          <div className="col-start-3 flex items-center justify-self-end md:gap-3">
             <CartButton />
           </div>
         </div>
@@ -58,7 +53,7 @@ export default function Header() {
         {/* Mobile nav row */}
         <nav
           aria-label="Mobile"
-          className="flex justify-center gap-6 pb-3 text-sm md:hidden"
+          className="flex justify-start gap-6 pb-3 text-sm md:hidden"
         >
           <NavLink to="/" className={navLinkClass} end>
             Home

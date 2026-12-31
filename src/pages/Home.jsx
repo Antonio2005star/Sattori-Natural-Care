@@ -135,7 +135,7 @@ export default function Home() {
             </div>
             <div className="home-hero-badge">
               <span className="home-hero-badge-num">7+</span>
-              <span className="home-hero-badge-text">years of family craft</span>
+              <span className="home-hero-badge-text">years of handmade soap</span>
             </div>
           </div>
         </div>
